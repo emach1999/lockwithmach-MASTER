@@ -1,4 +1,4 @@
-import ericPhoto from "../assets/eric-mach.jpg";
+import ericPhoto from "../assets/eric-mach.png";
 
 function Hero() {
   return (
