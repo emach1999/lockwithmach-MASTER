@@ -10,6 +10,7 @@ import MortgageGamePlanSection from "./components/MortgageGamePlan";
 import LoanSolutions from "./components/LoanSolutions";
 import AboutEric from "./components/AboutEric";
 import Testimonials from "./components/Testimonials";
+import GoogleReviews from "./components/GoogleReviews";
 import ServiceArea from "./components/ServiceArea";
 import FAQ from "./components/FAQ";
 import ContactSection from "./components/ContactSection";
@@ -36,9 +37,9 @@ import "./App.css";
 
 const seoByPath = {
   "/": {
-    title: "Texas Mortgage Lender | Lock With Mach | Eric Mach",
+    title: "Frisco Mortgage Loan Officer | Eric Mach | Lock With Mach",
     description:
-      "Texas mortgage guidance with a clear Mortgage Game Plan™. Explore Conventional, FHA, VA, investment, refinance, and homebuyer loan options with Eric Mach.",
+      "Eric Mach helps Frisco, North Texas, and statewide Texas homebuyers compare Conventional, FHA, VA, down payment assistance, refinance, and investment loan options through a personalized Mortgage Game Plan™.",
   },
 
   "/mortgage-game-plan": {
@@ -147,6 +148,40 @@ function SEOManager() {
     }
 
     descriptionTag.setAttribute("content", seo.description);
+
+    const canonicalUrl = `https://lockwithmach.com${
+      location.pathname === "/" ? "/" : location.pathname
+    }`;
+
+    let canonicalTag = document.querySelector('link[rel="canonical"]');
+
+    if (!canonicalTag) {
+      canonicalTag = document.createElement("link");
+      canonicalTag.setAttribute("rel", "canonical");
+      document.head.appendChild(canonicalTag);
+    }
+
+    canonicalTag.setAttribute("href", canonicalUrl);
+
+    const socialTags = [
+      ["property", "og:url", canonicalUrl],
+      ["property", "og:title", seo.title],
+      ["property", "og:description", seo.description],
+      ["name", "twitter:title", seo.title],
+      ["name", "twitter:description", seo.description],
+    ];
+
+    socialTags.forEach(([attribute, key, value]) => {
+      let tag = document.querySelector(`meta[${attribute}="${key}"]`);
+
+      if (!tag) {
+        tag = document.createElement("meta");
+        tag.setAttribute(attribute, key);
+        document.head.appendChild(tag);
+      }
+
+      tag.setAttribute("content", value);
+    });
   }, [location.pathname]);
 
   return null;
@@ -253,6 +288,10 @@ function HomePage() {
 
       <section className="reveal-section">
         <Testimonials />
+      </section>
+
+      <section className="reveal-section">
+        <GoogleReviews />
       </section>
 
       <section className="reveal-section">

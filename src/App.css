@@ -514,6 +514,118 @@ h2 {
   background: var(--surface);
 }
 
+.google-reviews-section {
+  padding: 104px 6vw;
+  background: #fff;
+}
+
+.google-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.google-review-card {
+  display: flex;
+  min-height: 330px;
+  flex-direction: column;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 12px 28px rgba(11, 43, 77, 0.06);
+}
+
+.google-review-topline {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.google-review-avatar {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.google-review-initial {
+  display: grid;
+  place-items: center;
+  background: var(--navy);
+  color: #fff;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.google-review-topline h3 {
+  margin: 0 0 3px;
+  color: var(--navy);
+  font-size: 19px;
+}
+
+.google-review-topline p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.google-review-stars {
+  display: flex;
+  gap: 3px;
+  margin: 22px 0 16px;
+  color: #f4b400;
+}
+
+.google-review-text {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.72;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 8;
+}
+
+.google-review-source {
+  margin-top: auto;
+  padding-top: 20px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.google-review-summary {
+  margin-top: 14px;
+  color: var(--navy) !important;
+}
+
+.google-reviews-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 34px;
+}
+
+.google-reviews-actions .button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.testimonial-disclaimer {
+  max-width: 850px;
+  margin: 22px auto 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
 .why-grid,
 .testimonials-grid {
   display: grid;
@@ -1184,7 +1296,8 @@ h2 {
   }
 
   .why-grid,
-  .testimonials-grid {
+  .testimonials-grid,
+  .google-reviews-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1233,6 +1346,7 @@ h2 {
   .solutions-section,
   .about-section,
   .testimonials-section,
+  .google-reviews-section,
   .service-section,
   .faq-section,
   .contact-section {
