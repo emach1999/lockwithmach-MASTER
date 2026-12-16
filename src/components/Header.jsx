@@ -12,6 +12,7 @@ export default function Header() {
 
   const loanPrograms = [
     { name: "First-Time Homebuyers", path: "/first-time-homebuyers" },
+    { name: "Down Payment Assistance", path: "/down-payment-assistance-texas" },
     { name: "VA Loans", path: "/va-loans-texas" },
     { name: "FHA Loans", path: "/fha-loans" },
     { name: "Conventional Loans", path: "/conventional-loans" },

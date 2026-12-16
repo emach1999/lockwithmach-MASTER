@@ -18,6 +18,12 @@ const solutions = [
     link: "/first-time-homebuyers",
   },
   {
+    icon: BadgeDollarSign,
+    title: "Down Payment Assistance",
+    text: "Explore potential Texas down payment and closing-cost assistance programs. Request a personalized search by property address, city, or ZIP code.",
+    link: "/down-payment-assistance-texas",
+  },
+  {
     icon: Landmark,
     title: "Conventional Loans",
     text: "Flexible financing for first-time buyers, move-up buyers, and homeowners with a wide range of down payment options and financial goals.",

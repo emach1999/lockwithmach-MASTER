@@ -32,6 +32,7 @@ import HomeAffordabilityCalculator from "./pages/HomeAffordabilityCalculator";
 import RefinanceCalculator from "./pages/RefinanceCalculator";
 import RentVsBuyCalculator from "./pages/RentVsBuyCalculator";
 import ClosingCostCalculator from "./pages/ClosingCostCalculator";
+import DownPaymentAssistance from "./pages/DownPaymentAssistance";
 
 import "./App.css";
 
@@ -82,6 +83,12 @@ const seoByPath = {
     title: "First-Time Homebuyer Loans in Texas | Lock With Mach",
     description:
       "Explore Texas first-time homebuyer financing, low down payment mortgage options, potential assistance programs, and a personalized Mortgage Game Plan™.",
+  },
+
+  "/down-payment-assistance-texas": {
+    title: "Texas Down Payment Assistance Programs | Eric Mach",
+    description:
+      "Request a free Texas down payment assistance program search by property address, city, or ZIP code. Explore potential DPA options with Eric Mach at Lock With Mach.",
   },
 
   "/va-loans-texas": {
@@ -400,6 +407,11 @@ function App() {
         <Route
           path="/first-time-homebuyers"
           element={<FirstTimeHomebuyersPage />}
+        />
+
+        <Route
+          path="/down-payment-assistance-texas"
+          element={<DownPaymentAssistance />}
         />
 
         <Route

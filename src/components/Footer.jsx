@@ -34,6 +34,7 @@ function Footer() {
         <p><a href="/#about">Meet Eric</a></p>
         <p><a href="/#game-plan">Mortgage Game Plan™</a></p>
         <p><a href="/#solutions">Loan Solutions</a></p>
+        <p><a href="/down-payment-assistance-texas">Down Payment Assistance</a></p>
         <p><a href="/#faq">Frequently Asked Questions</a></p>
         <p><a href="/#contact">Contact</a></p>
 
