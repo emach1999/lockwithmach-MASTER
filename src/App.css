@@ -37,9 +37,11 @@ a {
 }
 
 .reveal-section {
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal-section.reveal-pending:not(.is-visible) {
   opacity: 0;
   transform: translateY(26px);
-  transition: opacity 0.65s ease, transform 0.65s ease;
 }
 
 .reveal-section.is-visible {
@@ -1457,7 +1459,8 @@ h2 {
     transition-duration: 0.01ms !important;
   }
 
-  .reveal-section {
+  .reveal-section,
+  .reveal-section.reveal-pending:not(.is-visible) {
     opacity: 1;
     transform: none;
   }
@@ -2110,4 +2113,111 @@ h2 {
   .dpa-submit-button {
     font-size: 13px;
   }
+}
+
+/* Down payment assistance: program information, examples and FAQs */
+.hero-dpa-link {
+  margin: 22px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.hero-dpa-link a, .dpa-related a, .dpa-source-link {
+  color: var(--navy);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dpa-featured, .dpa-faq-section {
+  padding: 84px clamp(22px, 7vw, 110px);
+  background: var(--surface);
+}
+.dpa-featured .dpa-section-heading h2, .dpa-faq-section .dpa-section-heading h2 {
+  font-size: clamp(30px, 4.1vw, 48px);
+}
+.dpa-featured-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.dpa-program-details, .dpa-example-card {
+  padding: clamp(22px, 3.5vw, 38px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #fff;
+}
+.dpa-program-details h3, .dpa-example-card h3 {
+  margin: 0 0 16px;
+  color: var(--navy);
+  font-size: clamp(21px, 2.3vw, 27px);
+  line-height: 1.25;
+}
+.dpa-program-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+.dpa-program-facts > div {
+  padding: 18px;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 12px;
+}
+.dpa-program-facts dt {
+  color: var(--gold-light);
+  font-weight: 900;
+  font-size: clamp(19px, 2.6vw, 29px);
+  line-height: 1.22;
+}
+.dpa-program-facts dd {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 8px 0 0;
+}
+.dpa-program-note, .dpa-example-card > p, .dpa-related {
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: 14px;
+}
+.dpa-example-card > p { margin: 0 0 16px; }
+.dpa-example-card > .dpa-example-note { margin: 16px 0 0; }
+.dpa-source-link { font-size: 13px; }
+.dpa-examples {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.dpa-examples th, .dpa-examples td {
+  text-align: left;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.dpa-examples th { font-size: 13px; color: var(--muted); }
+.dpa-examples th:last-child, .dpa-examples td:last-child { text-align: right; }
+.dpa-examples td:last-child { font-weight: 800; color: var(--navy); }
+.dpa-featured-action { text-align: center; margin-top: 28px; }
+.dpa-faq-list { max-width: 860px; margin: 0 auto; }
+.dpa-faq-list details {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 19px 23px;
+  margin-bottom: 12px;
+}
+.dpa-faq-list summary { color: var(--navy); cursor: pointer; font-weight: 800; line-height: 1.5; }
+.dpa-faq-list summary::marker { color: var(--gold); }
+.dpa-faq-list details p { color: var(--muted); line-height: 1.7; margin: 13px 0 0; }
+.dpa-related { margin: 24px 0 20px; }
+@media (max-width: 1000px) {
+  .dpa-featured-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .dpa-featured, .dpa-faq-section { padding: 64px 20px; }
+  .dpa-program-facts { grid-template-columns: 1fr; }
+  .dpa-examples th, .dpa-examples td { padding: 10px 3px; }
 }
