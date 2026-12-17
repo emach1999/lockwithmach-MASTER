@@ -39,6 +39,11 @@ function Hero() {
           </a>
         </div>
 
+        <p className="hero-dpa-link">
+          Not sure you have enough saved for a down payment?{" "}
+          <a href="/down-payment-assistance-texas">Explore Texas down payment assistance →</a>
+        </p>
+
         <div className="hero-proof" aria-label="Why choose Lock With Mach?">
           <span>26 Years Educating Others</span>
           <span>Licensed Texas Mortgage Professional</span>

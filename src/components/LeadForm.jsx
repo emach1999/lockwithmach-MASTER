@@ -247,6 +247,8 @@ export default function LeadForm() {
         </div>
 
         <form
+          action="https://formspree.io/f/mbgrkjwa"
+          method="post"
           onSubmit={handleSubmit}
           style={{
             background: "#ffffff",
