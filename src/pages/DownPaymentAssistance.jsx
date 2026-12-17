@@ -9,6 +9,31 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
+const programSource = "https://www.uwm.com/loan-products?down-payment-assistance-dpa-programs=";
+const assistanceExamples = [250000, 300000, 350000, 400000, 450000, 500000];
+const dollars = (value) => new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  maximumFractionDigits: 0,
+}).format(value);
+
+const dpaQuestions = [
+  ["What is down payment assistance in Texas?",
+    "Down payment assistance (DPA) helps eligible buyers cover part or all of their required down payment and, depending on the program, some closing costs. Programs may be structured as grants, forgivable loans, deferred loans or repayable second mortgages."],
+  ["How does three-year forgivable down payment assistance work?",
+    "One FHA option available through UWM provides 3.5% assistance as a second mortgage that may be forgiven after three years if all program conditions are satisfied. It is not an upfront grant. Before closing, we will review the actual forgiveness requirements and what happens if you sell, refinance or otherwise do not meet those requirements."],
+  ["Do I have to be a first-time homebuyer or meet an income limit?",
+    "Not for the featured UWM FHA assistance option. Other Texas DPA programs may have first-time buyer, income, purchase-price or education requirements. All borrowers must still meet applicable mortgage qualifications."],
+  ["What credit score do I need?",
+    "The featured FHA DPA option has a published minimum FICO score of 600. A score alone does not guarantee approval; the lender must also evaluate income, debts, credit history, the property and other underwriting requirements."],
+  ["Can down payment assistance eliminate every cost of buying a home?",
+    "Not necessarily. Closing costs, prepaid expenses, escrow deposits, mortgage insurance and other costs may still apply. We will compare your estimated cash to close, monthly payment and long-term costs with and without assistance."],
+  ["Can I combine assistance with seller concessions?",
+    "Potentially. Seller credits may cover certain eligible costs within the applicable guidelines. We will check whether the assistance, loan type and proposed concessions can be combined for your particular transaction."],
+  ["Can you search programs in Frisco, Prosper, McKinney or Celina?",
+    "Yes. I work with homebuyers across North DFW and throughout Texas. Send me a property address, city or ZIP code to start a personalized search. A full property address and additional borrower details may be needed to confirm possible matches."],
+];
+
 const formEndpoint = "https://formspree.io/f/mbgrkjwa";
 
 function DownPaymentAssistance() {
@@ -52,15 +77,15 @@ function DownPaymentAssistance() {
           <p className="eyebrow">TEXAS DOWN PAYMENT ASSISTANCE</p>
 
           <h1>
-            Not Sure You Have Enough Saved?
+            Texas Down Payment Assistance
             <span>Let&apos;s Search Your Options.</span>
           </h1>
 
           <p className="dpa-hero-intro">
-            Down payment and closing-cost assistance programs may help make a
-            home purchase possible sooner. I can research programs available
-            for a Texas property or community and help you understand which
-            options may fit your situation.
+            Not sure you have enough saved to buy a home? I help buyers in Frisco,
+            Prosper, McKinney, Celina and across Texas explore down payment
+            and closing-cost assistance, including a new FHA option that may
+            be forgiven after three years.
           </p>
 
           <div className="dpa-hero-actions">
@@ -79,16 +104,72 @@ function DownPaymentAssistance() {
             <Home size={34} />
           </div>
 
-          <p className="dpa-highlight-label">PROGRAM OPTIONS MAY INCLUDE</p>
+          <p className="dpa-highlight-label">FEATURED FHA ASSISTANCE OPTION</p>
 
-          <h2>Assistance That May Be Forgivable After Three Years</h2>
+          <h2>3.5% Assistance That May Be Forgiven After Three Years</h2>
 
           <p>
-            Eligibility, forgiveness requirements, assistance amounts, rates,
-            repayment terms, and program availability vary. I&apos;ll help you
-            compare the complete financing picture—not just the assistance.
+            Qualified buyers may be able to use this assistance from United
+            Wholesale Mortgage (UWM) toward their down payment on a primary
+            home purchase. It is a second mortgage, not a grant; forgiveness
+            depends on meeting the program requirements.
           </p>
         </aside>
+      </section>
+
+      <section className="dpa-featured reveal-section" aria-labelledby="dpa-featured-title">
+        <div className="dpa-section-heading">
+          <h2 id="dpa-featured-title">Explore the New FHA Down Payment Assistance Option</h2>
+          <p>
+            Introduced by UWM on December 9, 2026, this option is available in
+            Texas for eligible primary residence purchases. Compare it with
+            other assistance and standard financing before choosing a loan.
+          </p>
+        </div>
+
+        <div className="dpa-featured-grid">
+          <div className="dpa-program-details">
+            <h3>Program highlights</h3>
+            <dl className="dpa-program-facts">
+              <div><dt>3.5%</dt><dd>Potential assistance, based on the lower of purchase price or appraised value</dd></div>
+              <div><dt>3 years</dt><dd>Forgiveness may be available if all conditions are met</dd></div>
+              <div><dt>600+</dt><dd>Published minimum FICO score for this option</dd></div>
+              <div><dt>Repeat buyers</dt><dd>No first-time buyer restriction or program-specific area median income limit</dd></div>
+            </dl>
+            <p className="dpa-program-note">
+              This is a second lien, not free money at closing. The lender also offers
+              repayable assistance options. We will compare the first mortgage,
+              second lien, mortgage insurance, cash needed and forgiveness or repayment
+              requirements. Program terms and availability may change.
+            </p>
+            <a className="dpa-source-link" href={programSource} target="_blank" rel="noopener noreferrer">
+              UWM published program information
+            </a>
+          </div>
+
+          <div className="dpa-example-card">
+            <h3>What could 3.5% assistance look like?</h3>
+            <p>Illustrative assistance amounts if the appraisal is at least the purchase price.</p>
+            <table className="dpa-examples">
+              <thead><tr><th scope="col">Home price</th><th scope="col">Potential assistance</th></tr></thead>
+              <tbody>
+                {assistanceExamples.map((price) => (
+                  <tr key={price}>
+                    <td>{dollars(price)}</td>
+                    <td>{dollars(price * 0.035)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="dpa-example-note">
+              Examples are not loan quotes or eligibility determinations. Closing costs
+              and other expenses may still apply.
+            </p>
+          </div>
+        </div>
+        <div className="dpa-featured-action">
+          <a className="button button-gold" href="#dpa-search">Explore My DPA Options</a>
+        </div>
       </section>
 
       <section className="dpa-benefits reveal-section">
@@ -108,8 +189,9 @@ function DownPaymentAssistance() {
             <MapPin size={30} />
             <h3>Location-Based Search</h3>
             <p>
-              I&apos;ll research assistance programs associated with the Texas
-              property address or community you&apos;re considering.
+              UWM&apos;s broker eligibility tool searches a nationwide catalog of more
+              than 700 DPA programs. I&apos;ll narrow potential matches using the
+              property address and relevant borrower details.
             </p>
           </article>
 
@@ -160,8 +242,10 @@ function DownPaymentAssistance() {
           <h2>Tell Me Where You&apos;re Looking.</h2>
           <p>
             Share a property address if you have one, or simply tell me the
-            Texas city or ZIP code you&apos;re considering. I&apos;ll research potential
-            assistance options and follow up personally.
+            Texas city or ZIP code you&apos;re considering. I&apos;ll use the broker
+            lookup tool and other available resources to research possible
+            options and follow up personally. This form requests a review;
+            it does not produce instant eligibility results.
           </p>
 
           <ul className="dpa-check-list">
@@ -185,7 +269,7 @@ function DownPaymentAssistance() {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit}>
+            <form action={formEndpoint} method="post" onSubmit={handleSubmit}>
               <input
                 type="hidden"
                 name="_subject"
@@ -281,6 +365,24 @@ function DownPaymentAssistance() {
               </p>
             </form>
           )}
+        </div>
+      </section>
+
+      <section className="dpa-faq-section reveal-section" aria-labelledby="dpa-faq-title">
+        <div className="dpa-section-heading">
+          <h2 id="dpa-faq-title">Texas Down Payment Assistance FAQs</h2>
+        </div>
+        <div className="dpa-faq-list">
+          {dpaQuestions.map(([question, answer]) => (
+            <details key={question}>
+              <summary>{question}</summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+          <p className="dpa-related">
+            Learn more about <a href="/fha-loans">FHA loans</a>, <a href="/first-time-homebuyers">first-time homebuyer financing</a> or estimate your <a href="/closing-cost-calculator">cash to close</a>.
+          </p>
+          <a className="button button-primary" href="#dpa-search">Request My Free DPA Search</a>
         </div>
       </section>
 

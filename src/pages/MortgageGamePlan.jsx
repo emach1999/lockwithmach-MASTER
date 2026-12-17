@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -164,37 +163,6 @@ const expectations = [
 ];
 
 function MortgageGamePlan() {
-  useEffect(() => {
-    const previousTitle = document.title;
-
-    document.title =
-      "Mortgage Game Plan™ | Texas Mortgage Strategy | Lock With Mach";
-
-    const description =
-      "Schedule a free Mortgage Game Plan™ Session with Eric Mach. Understand your Texas mortgage options, estimated payments, cash needed, and personalized next steps.";
-
-    let metaDescription = document.querySelector(
-      'meta[name="description"]'
-    );
-
-    const previousDescription = metaDescription?.getAttribute("content");
-
-    if (!metaDescription) {
-      metaDescription = document.createElement("meta");
-      metaDescription.setAttribute("name", "description");
-      document.head.appendChild(metaDescription);
-    }
-
-    metaDescription.setAttribute("content", description);
-
-    return () => {
-      document.title = previousTitle;
-
-      if (previousDescription) {
-        metaDescription.setAttribute("content", previousDescription);
-      }
-    };
-  }, []);
 
   return (
     <main className="game-plan-page">
